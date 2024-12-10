@@ -1,0 +1,94 @@
+import YazarlarModel from '@/resources/yazarlar/yazarlar.model';
+import IYazarlar from '@/resources/yazarlar/yazarlar.interface';
+import { Model } from 'sequelize';
+import IBaseRequestReadList from '@/utils/interfaces/base/baseRequestReadList.interface';
+import { Sequelize } from 'sequelize';
+import { parseFilters } from '@/utils/parseFilters';
+
+class YazarlarService {
+    public async create(body: IYazarlar): Promise<Model<IYazarlar, IYazarlar>> {
+        try {
+            const reponse = await YazarlarModel.create(body);
+            return reponse;
+        } catch (error) {
+            console.error('Error in YazarlarService.create:', error);
+            throw error;
+        }
+    }
+    public async update(id: number, body: IYazarlar): Promise<Model<IYazarlar, IYazarlar> | null> {
+        try {
+            // Veriyi güncelleme işlemi
+            const [affectedCount, affectedRows] = await YazarlarModel.update(body, {
+                where: { id },
+                returning: true,  // Güncellenmiş veriyi almak için
+            });
+
+            // Eğer hiçbir kayıt etkilenmemişse, null döndür
+            if (affectedCount === 0) {
+                return null;
+            }
+
+            // Güncellenmiş veriyi döndür
+            return affectedRows[0];
+        } catch (error) {
+            console.error('Error in YazarlarService.update:', error);
+            throw error;
+        }
+    }
+
+    public async delete(id: number): Promise<Model<IYazarlar, IYazarlar> | null> {
+        try {
+            // Kaydı silme işlemi
+            const deletedRow = await YazarlarModel.findOne({
+                where: { id },
+            });
+
+            if (!deletedRow) {
+                // Eğer kayıtta bir şey bulunamazsa null döndür
+                return null;
+            }
+
+            // Silme işlemi
+            await YazarlarModel.destroy({
+                where: { id },
+            });
+
+            // Silinen kaydı döndür
+            return deletedRow;
+        } catch (error) {
+            console.error('Error in YazarlarService.delete:', error);
+            throw error;
+        }
+    }
+
+    public async getAll(body: IBaseRequestReadList): Promise<{ data: Model<IYazarlar, IYazarlar>[], page: number, size: number, total: number }> {
+        const { page, size, filters } = body
+        const filterQuery: any = { ...parseFilters(filters) };
+        try {
+            const offset = (Math.max(0, page) - 1) * Math.max(1, size); // Sayfa numarasını 1'den başlatır
+            const limit = Math.max(1, size);
+
+            // Toplam kayıt sayısını almak
+            const total = await YazarlarModel.count({
+                where: filterQuery,  // Filtre stringini burada kullanıyoruz
+            });
+
+            // Verileri sayfalama ve filtreleme ile almak
+            const response = await YazarlarModel.findAll({
+                where: filterQuery,  // Filtre stringini burada kullanıyoruz
+                offset,
+                limit,
+            });
+
+
+            return { data: response, page, size, total };
+        } catch (error) {
+            console.error('Error in YazarlarService.getAll:', error);
+            throw error;
+        }
+    }
+
+
+}
+
+export default YazarlarService;
