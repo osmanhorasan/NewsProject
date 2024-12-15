@@ -163,7 +163,7 @@ class YazilarController implements Controller {
         next: NextFunction
     ): Promise<IBaseResponseReadlist<IYazilar, IYazilar>> => {
         try {
-            const params = req.query.params as unknown as IBaseRequestReadList;
+            const params = req.query as unknown as IBaseRequestReadList;
             const response = await this.yazilarService.getAll(params);
 
             // Prepare the response data

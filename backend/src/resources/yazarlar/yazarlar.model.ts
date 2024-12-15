@@ -28,7 +28,7 @@ const YazarlarModel = sequelize.define<Model<IYazarlar>>('Yazar', {
     
 }, {
     tableName: 'yazarlar',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

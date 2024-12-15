@@ -30,11 +30,11 @@ const YazilarModel = sequelize.define<Model<IYazilar>>('Yazi', {
         allowNull: false
     },
     published: {
-        type: DataTypes.DATE(),
+        type: DataTypes.STRING(),
         allowNull: false
     },
     onecikar: {
-        type: DataTypes.BOOLEAN(),
+        type: DataTypes.TINYINT(),
         allowNull: false
     },
     icerik: {
@@ -48,10 +48,18 @@ const YazilarModel = sequelize.define<Model<IYazilar>>('Yazi', {
     etiketler: {
         type: DataTypes.STRING(),
         allowNull: false
+    },
+    kategori: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    videourl: {
+        type: DataTypes.TEXT,
+        allowNull: false
     }
 }, {
     tableName: 'yazilar',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

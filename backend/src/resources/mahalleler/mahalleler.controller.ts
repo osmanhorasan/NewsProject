@@ -163,7 +163,7 @@ class MahallelerController implements Controller {
         next: NextFunction
     ): Promise<IBaseResponseReadlist<IMahalleler, IMahalleler>> => {
         try {
-            const params = req.query.params as unknown as IBaseRequestReadList;
+            const params = req.query as unknown as IBaseRequestReadList;
             const response = await this.mahallelerService.getAll(params);
 
             // Prepare the response data

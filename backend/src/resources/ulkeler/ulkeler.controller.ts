@@ -163,8 +163,6 @@ class UlkelerController implements Controller {
         next: NextFunction
     ): Promise<IBaseResponseReadlist<IUlkeler, IUlkeler>> => {
         try {
-            console.log("req.params",req.params)
-            console.log("req.query",req.query)
             const params = req.query as unknown as IBaseRequestReadList;
             const response = await this.ulkelerService.getAll(params);
 

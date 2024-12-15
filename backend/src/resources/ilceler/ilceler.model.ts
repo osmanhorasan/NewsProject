@@ -27,7 +27,7 @@ const IlcelerModel = sequelize.define<Model<IIlceler>>('İlce', {
     }
 }, {
     tableName: 'ilceler',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

@@ -4,10 +4,11 @@ import compression from 'compression';
 import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
+import path from 'path';
+import fs from 'fs';
 import ErrorMiddleware from '@/middleware/error.middleware';
 import IController from './utils/interfaces/controller.interface';
-import { pool, sequelize } from '@/config/database';
-import cookieParser from 'cookie-parser';
+import { pool, sequelize } from './config/database';
 
 class App {
     public express: Application;
@@ -24,17 +25,29 @@ class App {
     }
 
     private initialiseMiddleware(): void {
-
         this.express.use(helmet());
-        this.express.use(cookieParser());
         this.express.use(cors({
-            origin: 'http://localhost:3000', // İzin verilen kaynak
-            credentials: true // Credentials mode'ı belirt
+            origin: 'http://192.168.1.105:3000',
+            credentials: true
         }));
         this.express.use(morgan('dev'));
-        this.express.use(express.json());
-        this.express.use(express.urlencoded({ extended: false }));
+        this.express.use(express.json({ limit: '50mb' }));
+        this.express.use(express.urlencoded({ limit: '50mb', extended: true }));
         this.express.use(compression());
+
+        this.ensureUploadDirectoryExists();
+
+        // Upload klasörüne erişim sağlamak için
+        this.express.use('/upload', express.static(path.join(__dirname, '../dist/upload')));
+    }
+
+    private ensureUploadDirectoryExists(): void {
+        const uploadDir = path.join(__dirname, '../dist/upload');
+        if (!fs.existsSync(uploadDir)) {
+            console.log(`Upload directory does not exist: ${uploadDir}`);
+            fs.mkdirSync(uploadDir, { recursive: true });
+            console.log(`Upload directory created: ${uploadDir}`);
+        }
     }
 
     private initialiseControllers(controllers: IController[]): void {
@@ -47,7 +60,7 @@ class App {
         this.express.use(ErrorMiddleware);
     }
 
- 
+
 
     // MySQL ve Sequelize bağlantısını başlatan fonksiyon
     private async initialiseDatabaseConnection(): Promise<void> {
@@ -58,7 +71,7 @@ class App {
 
             // Sequelize ile bağlantıyı test et
             await sequelize.authenticate();
-            
+
 
             console.log('MySQL ve Sequelize bağlantısı başarılı.');
         } catch (error) {

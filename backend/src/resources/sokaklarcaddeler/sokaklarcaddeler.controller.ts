@@ -163,7 +163,8 @@ class SokaklarcaddelerController implements Controller {
         next: NextFunction
     ): Promise<IBaseResponseReadlist<ISokaklarcaddeler, ISokaklarcaddeler>> => {
         try {
-            const response = await this.sokaklarcaddelerService.getAll(req.body as IBaseRequestReadList);
+            const params = req.query as unknown as IBaseRequestReadList;
+            const response = await this.sokaklarcaddelerService.getAll(params);
 
             // Prepare the response data
             const data: IBaseResponseReadlist<ISokaklarcaddeler, ISokaklarcaddeler> = {

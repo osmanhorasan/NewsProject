@@ -10,15 +10,15 @@ const path = "sehirler"
 const api = new ApiClient(`${baseURL}/${path}`);
 
 // #GET
-export const getCities = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<ISehirler, ISehirler>> => api.get<IBaseResponseReadlist<ISehirler, ISehirler>>("/readlist", body);
+export const getCities = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<ISehirler>> => api.get<IBaseResponseReadlist<ISehirler>>("/readlist", body);
 
 // #CREATE
-export const createCity = (body: Omit<IBaseResponseRead<ISehirler, ISehirler>, "id">): Promise<IBaseResponseRead<ISehirler, ISehirler>> =>
-    api.post<IBaseResponseRead<ISehirler, ISehirler>>("/create", body);
+export const createCity = (body: Omit<ISehirler, "id">): Promise<IBaseResponseRead<ISehirler>> =>
+    api.post<IBaseResponseRead<ISehirler>>("/create", body);
 
 // #UPDATE
-export const updateCity = (id: number, body: Partial<IBaseResponseRead<ISehirler, ISehirler>>): Promise<IBaseResponseRead<ISehirler, ISehirler>> =>
-    api.put<IBaseResponseRead<ISehirler, ISehirler>>(`/update/${id}`, body);
+export const updateCity = (id: number, body: Partial<ISehirler>): Promise<IBaseResponseRead<ISehirler>> =>
+    api.put<IBaseResponseRead<ISehirler>>(`/update/${id}`, body);
 
 // #DELETE
-export const deleteCity = (id: number): Promise<IBaseResponseRead<ISehirler, ISehirler>> => api.delete<IBaseResponseRead<ISehirler, ISehirler>>(`/delete/${id}`);
+export const deleteCity = (id: number): Promise<IBaseResponseRead<ISehirler>> => api.delete<IBaseResponseRead<ISehirler>>(`/delete/${id}`);

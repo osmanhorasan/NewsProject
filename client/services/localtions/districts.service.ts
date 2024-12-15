@@ -10,15 +10,15 @@ const path = "ilceler"
 const api = new ApiClient(`${baseURL}/${path}`);
 
 // #GET
-export const getDistricts = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<Iİlceler, Iİlceler>> => api.get<IBaseResponseReadlist<Iİlceler, Iİlceler>>("/readlist", body);
+export const getDistricts = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<Iİlceler>> => api.get<IBaseResponseReadlist<Iİlceler>>("/readlist", body);
 
 // #CREATE
-export const createDistrict = (body: Omit<IBaseResponseRead<Iİlceler, Iİlceler>, "id">): Promise<IBaseResponseRead<Iİlceler, Iİlceler>> =>
-    api.post<IBaseResponseRead<Iİlceler, Iİlceler>>("/create", body);
+export const createDistrict = (body: Omit<Iİlceler, "id">): Promise<IBaseResponseRead<Iİlceler>> =>
+    api.post<IBaseResponseRead<Iİlceler>>("/create", body);
 
 // #UPDATE
-export const updateDistrict = (id: number, body: Partial<IBaseResponseRead<Iİlceler, Iİlceler>>): Promise<IBaseResponseRead<Iİlceler, Iİlceler>> =>
-    api.put<IBaseResponseRead<Iİlceler, Iİlceler>>(`/update/${id}`, body);
+export const updateDistrict = (id: number, body: Partial<Iİlceler>): Promise<IBaseResponseRead<Iİlceler>> =>
+    api.put<IBaseResponseRead<Iİlceler>>(`/update/${id}`, body);
 
 // #DELETE
-export const deleteDistrict = (id: number): Promise<IBaseResponseRead<Iİlceler, Iİlceler>> => api.delete<IBaseResponseRead<Iİlceler, Iİlceler>>(`/delete/${id}`);
+export const deleteDistrict = (id: number): Promise<IBaseResponseRead<Iİlceler>> => api.delete<IBaseResponseRead<Iİlceler>>(`/delete/${id}`);

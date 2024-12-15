@@ -62,7 +62,7 @@ class SokaklarcaddelerService {
     }
 
     public async getAll(body: IBaseRequestReadList): Promise<{ data: Model<ISokaklarcaddeler, ISokaklarcaddeler>[], page: number, size: number, total: number }> {
-        const { page, size, filters } = body
+        const { page, size, filters } = body;
         const filterQuery: any = { ...parseFilters(filters) };
         try {
             const offset = (Math.max(0, page) - 1) * Math.max(1, size); // Sayfa numarasını 1'den başlatır

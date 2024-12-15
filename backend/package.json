@@ -22,8 +22,10 @@
     "@types/jsonwebtoken": "^8.5.6",
     "@types/lodash": "^4.17.6",
     "@types/morgan": "^1.9.3",
+    "@types/multer": "^1.4.12",
     "@types/node": "^16.7.2",
     "@types/sequelize": "^4.28.20",
+    "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^4.29.3",
     "@typescript-eslint/parser": "^4.29.3",
     "eslint": "^7.32.0",
@@ -46,8 +48,10 @@
     "module-alias": "^2.2.2",
     "mongoose": "^8.4.1",
     "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
     "mysql2": "^3.10.2",
     "nodejs-api-from-scratch": "file:",
+    "nodeman": "^1.1.2",
     "sequelize": "^6.37.3"
   },
   "_moduleAliases": {

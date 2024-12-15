@@ -23,7 +23,7 @@ const SokaklarcaddelerModel = sequelize.define<Model<ISokaklarcaddeler>>('Sokakc
     }
 }, {
     tableName: 'sokaklarcaddeler',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

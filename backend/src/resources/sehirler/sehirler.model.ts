@@ -27,7 +27,7 @@ const SehirlerModel = sequelize.define<Model<ISehirler>>('Sehir', {
     }
 }, {
     tableName: 'sehirler',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

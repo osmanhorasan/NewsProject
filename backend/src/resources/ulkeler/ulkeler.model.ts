@@ -27,7 +27,7 @@ const UlkelerModel = sequelize.define<Model<IUlkeler>>('Ulke', {
     }
 }, {
     tableName: 'ulkeler',
-    timestamps: true,
+    timestamps: false,
 });
 
 // Sync the model to create the table if it doesn't exist

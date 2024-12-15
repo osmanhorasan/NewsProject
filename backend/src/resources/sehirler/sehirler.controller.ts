@@ -163,7 +163,7 @@ class SehirlerController implements Controller {
         next: NextFunction
     ): Promise<IBaseResponseReadlist<ISehirler, ISehirler>> => {
         try {
-            const params = req.query.params as unknown as IBaseRequestReadList;
+            const params = req.query as unknown as IBaseRequestReadList;
             const response = await this.sehirlerService.getAll(params);
 
             // Prepare the response data

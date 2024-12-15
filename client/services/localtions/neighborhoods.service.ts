@@ -10,15 +10,15 @@ const path = "mahalleler"
 const api = new ApiClient(`${baseURL}/${path}`);
 
 // #GET
-export const getNeighborhoods = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<IMahalleler, IMahalleler>> => api.get<IBaseResponseReadlist<IMahalleler, IMahalleler>>("/readlist", body);
+export const getNeighborhoods = (body: IBaseRequestReadList): Promise<IBaseResponseReadlist<IMahalleler>> => api.get<IBaseResponseReadlist<IMahalleler>>("/readlist", body);
 
 // #CREATE
-export const createNeighborhood = (body: Omit<IBaseResponseRead<IMahalleler, IMahalleler>, "id">): Promise<IBaseResponseRead<IMahalleler, IMahalleler>> =>
-    api.post<IBaseResponseRead<IMahalleler, IMahalleler>>("/create", body);
+export const createNeighborhood = (body: Omit<IMahalleler, "id">): Promise<IBaseResponseRead<IMahalleler>> =>
+    api.post<IBaseResponseRead<IMahalleler>>("/create", body);
 
 // #UPDATE
-export const updateNeighborhood = (id: number, body: Partial<IBaseResponseRead<IMahalleler, IMahalleler>>): Promise<IBaseResponseRead<IMahalleler, IMahalleler>> =>
-    api.put<IBaseResponseRead<IMahalleler, IMahalleler>>(`/update/${id}`, body);
+export const updateNeighborhood = (id: number, body: Partial<IMahalleler>): Promise<IBaseResponseRead<IMahalleler>> =>
+    api.put<IBaseResponseRead<IMahalleler>>(`/update/${id}`, body);
 
 // #DELETE
-export const deleteNeighborhood = (id: number): Promise<IBaseResponseRead<IMahalleler, IMahalleler>> => api.delete<IBaseResponseRead<IMahalleler, IMahalleler>>(`/delete/${id}`);
+export const deleteNeighborhood = (id: number): Promise<IBaseResponseRead<IMahalleler>> => api.delete<IBaseResponseRead<IMahalleler>>(`/delete/${id}`);

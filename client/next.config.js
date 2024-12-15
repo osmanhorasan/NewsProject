@@ -6,7 +6,8 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,
     remotePatterns: [{ hostname: "cdn.sanity.io" }],
-    domains:["picsum.photos"]
+    domains:["picsum.photos","localhost"]
+    
     
   },
   typescript: {

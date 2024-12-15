@@ -62,31 +62,37 @@ class YazilarService {
     }
 
     public async getAll(body: IBaseRequestReadList): Promise<{ data: Model<IYazilar, IYazilar>[], page: number, size: number, total: number }> {
-        const { page, size, filters } = body
-        const filterQuery: any = { ...parseFilters(filters) };
+        const { page, size, filters } = body;
+    
+        // Eğer filters null veya undefined ise boş bir obje kullanılır
+        const filterQuery: any = filters && Object.keys(filters).length > 0 ? { ...parseFilters(filters) } : {}; 
+    
         try {
             const offset = (Math.max(0, page) - 1) * Math.max(1, size); // Sayfa numarasını 1'den başlatır
             const limit = Math.max(1, size);
-
+    
             // Toplam kayıt sayısını almak
             const total = await YazilarModel.count({
                 where: filterQuery,  // Filtre stringini burada kullanıyoruz
             });
-
+    
             // Verileri sayfalama ve filtreleme ile almak
             const response = await YazilarModel.findAll({
                 where: filterQuery,  // Filtre stringini burada kullanıyoruz
                 offset,
                 limit,
+                order: [
+                    ['id', 'DESC']  // ID'ye göre azalan sırayla sıralama
+                ],
             });
-
-
+    
             return { data: response, page, size, total };
         } catch (error) {
             console.error('Error in YazilarService.getAll:', error);
             throw error;
         }
     }
+    
 
 
 }
