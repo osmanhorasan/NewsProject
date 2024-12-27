@@ -1,6 +1,7 @@
 import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '@/config/database'; // Ensure the path is correct
 import ISehirler from '@/resources/sehirler/sehirler.interface';
+import slugify from 'slugify';
 
 // Define the Sehirler model
 const SehirlerModel = sequelize.define<Model<ISehirler>>('Sehir', {
@@ -23,6 +24,10 @@ const SehirlerModel = sequelize.define<Model<ISehirler>>('Sehir', {
     },
     sehir_aciklama: {
         type: DataTypes.STRING(5000),
+        allowNull: false
+    },
+    sehir_slug: {
+        type: DataTypes.STRING(),
         allowNull: false
     }
 }, {

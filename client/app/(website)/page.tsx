@@ -1,6 +1,5 @@
 import { getPosts } from "@/services/posts/posts.service";
 import HomePage from "./home";
-import { getAuthors } from "@/services/author/author.service";
 
 export default async function IndexPage() {
   try {

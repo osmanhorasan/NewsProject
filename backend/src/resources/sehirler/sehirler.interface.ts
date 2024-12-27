@@ -5,4 +5,5 @@ export default interface ISehirler extends IBase {
     sehir_title:string
     sehir_key:number
     sehir_aciklama:string
+    sehir_slug:string
 }

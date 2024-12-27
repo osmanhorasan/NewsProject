@@ -20,6 +20,10 @@ const SokaklarcaddelerModel = sequelize.define<Model<ISokaklarcaddeler>>('Sokakc
     sokak_cadde_aciklama: {
         type: DataTypes.STRING(5000),
         allowNull: false
+    },
+    sokak_cadde_slug: {
+        type: DataTypes.STRING(),
+        allowNull: false
     }
 }, {
     tableName: 'sokaklarcaddeler',

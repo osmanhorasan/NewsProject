@@ -5,4 +5,5 @@ export default interface IMahalleler extends IBase {
     mahalle_title:string
     mahalle_key:number
     mahalle_aciklama:string
+    mahalle_slug:string
 }

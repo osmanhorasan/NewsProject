@@ -9,7 +9,12 @@ export default interface IYazilar extends IBase {
     published: string
     onecikar: number,
     icerik: string,
-    konumlar: string
+    path: string,
+    ulke_id:number,
+    sehir_key:number,
+    ilce_key:number,
+    mahalle_key:number,
+    sokak_cadde_id:number,
     etiketler: string
     kategori: number,
     videourl:string

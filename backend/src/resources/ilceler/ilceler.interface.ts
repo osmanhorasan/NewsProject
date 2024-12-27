@@ -5,4 +5,5 @@ export default interface IIlceler extends IBase {
     ilce_title:string
     ilce_key:number
     ilce_aciklama:string
+    ilce_slug:string
 }

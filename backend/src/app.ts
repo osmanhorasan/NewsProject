@@ -26,10 +26,12 @@ class App {
 
     private initialiseMiddleware(): void {
         this.express.use(helmet());
-        this.express.use(cors({
-            origin: 'http://192.168.1.105:3000',
-            credentials: true
-        }));
+        this.express.use(
+            cors({
+                origin: ['http://192.168.1.105:3000', 'http://localhost:5173'],
+                credentials: true,
+            })
+        );
         this.express.use(morgan('dev'));
         this.express.use(express.json({ limit: '50mb' }));
         this.express.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -38,7 +40,10 @@ class App {
         this.ensureUploadDirectoryExists();
 
         // Upload klasörüne erişim sağlamak için
-        this.express.use('/upload', express.static(path.join(__dirname, '../dist/upload')));
+        this.express.use(
+            '/upload',
+            express.static(path.join(__dirname, '../dist/upload'))
+        );
     }
 
     private ensureUploadDirectoryExists(): void {
@@ -60,8 +65,6 @@ class App {
         this.express.use(ErrorMiddleware);
     }
 
-
-
     // MySQL ve Sequelize bağlantısını başlatan fonksiyon
     private async initialiseDatabaseConnection(): Promise<void> {
         try {
@@ -72,10 +75,12 @@ class App {
             // Sequelize ile bağlantıyı test et
             await sequelize.authenticate();
 
-
             console.log('MySQL ve Sequelize bağlantısı başarılı.');
         } catch (error) {
-            console.error('Veritabanı bağlantısı başlatılırken hata oluştu:', error);
+            console.error(
+                'Veritabanı bağlantısı başlatılırken hata oluştu:',
+                error
+            );
         }
     }
 

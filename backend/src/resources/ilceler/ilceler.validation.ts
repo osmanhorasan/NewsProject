@@ -5,6 +5,7 @@ const create = Joi.object({
     ilce_title: Joi.string().required(),
     ilce_key: Joi.number().required(),
     ilce_aciklama: Joi.string().required(),
+    ilce_slug: Joi.string().required(),
 });
 
 export default { create };

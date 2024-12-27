@@ -1,6 +1,7 @@
 import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '@/config/database'; // Ensure the path is correct
 import IIlceler from '@/resources/ilceler/ilceler.interface';
+import slugify from 'slugify';
 
 // Define the Ilceler model
 const IlcelerModel = sequelize.define<Model<IIlceler>>('İlce', {
@@ -23,6 +24,10 @@ const IlcelerModel = sequelize.define<Model<IIlceler>>('İlce', {
     },
     ilce_aciklama: {
         type: DataTypes.STRING(5000),
+        allowNull: false
+    },
+    ilce_slug: {
+        type: DataTypes.STRING(),
         allowNull: false
     }
 }, {

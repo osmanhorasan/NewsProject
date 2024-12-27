@@ -24,6 +24,10 @@ const MahallelerModel = sequelize.define<Model<IMahalleler>>('Mahalle', {
     mahalle_aciklama: {
         type: DataTypes.STRING(5000),
         allowNull: false
+    },
+    mahalle_slug: {
+        type: DataTypes.STRING(),
+        allowNull: false
     }
 }, {
     tableName: 'mahalleler',
