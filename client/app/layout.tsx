@@ -1,7 +1,7 @@
 import "@/styles/tailwind.css";
 import { Providers } from "./providers";
 import { cx } from "@/utils/all";
-import { Inter, Lora , Roboto } from "next/font/google";
+import { Encode_Sans, Inter, Lora, Roboto } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,6 +16,10 @@ const lora = Lora({
   subsets: ["latin"],
   variable: "--font-lora"
 });
+const encode_sans = Encode_Sans({
+  subsets: ["latin-ext"],
+  variable: "--font-encode-sans"
+});
 
 export default function RootLayout({
   children
@@ -26,8 +30,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cx(inter.variable, lora.variable , roboto.variable)}>
-      <body className="antialiased text-gray-800 dark:bg-black dark:text-gray-400">
+      className={cx(
+        inter.variable,
+        lora.variable,
+        roboto.variable,
+        encode_sans.variable
+      )}>
+      <body className="text-gray-800 antialiased dark:bg-black dark:text-gray-400 ">
         <Providers>{children}</Providers>
       </body>
     </html>

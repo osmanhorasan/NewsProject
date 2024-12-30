@@ -1,4 +1,4 @@
-import  { FC } from "react";
+import { FC } from "react";
 
 import { Pagination } from "react-bootstrap";
 import { useSearchParams } from "react-router-dom";

@@ -10,7 +10,7 @@ const baseURL = "http://localhost:5001/api";
 const path = "yazilar";
 
 const GET_DATA = `/readlist`;
-const CREATE_DATA = `/create/`;
+const CREATE_DATA = `/create`;
 const UPDATE_DATA = `/update/`;
 const DELETE_DATA = `/delete/`;
 

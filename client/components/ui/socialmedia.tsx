@@ -9,7 +9,9 @@ import {
   FaPinterest,
   FaSnapchat,
   FaTiktok,
-  FaReddit
+  FaReddit,
+  FaWhatsapp,
+  FaTelegram
 } from "react-icons/fa"; // React Icons kullanarak sosyal medya ikonları
 
 const socialMediaData = [
@@ -38,40 +40,16 @@ const socialMediaData = [
     color: "text-blue-700"
   },
   {
-    platform: "GitHub",
-    url: "https://github.com",
-    icon: FaGithub,
-    color: "text-gray-400"
+    platform: "Whatsapp",
+    url: "https://www.linkedin.com",
+    icon: FaWhatsapp,
+    color: "text-green-700"
   },
   {
-    platform: "YouTube",
-    url: "https://www.youtube.com",
-    icon: FaYoutube,
-    color: "text-red-600"
-  },
-  {
-    platform: "Pinterest",
-    url: "https://www.pinterest.com",
-    icon: FaPinterest,
-    color: "text-red-600"
-  },
-  {
-    platform: "Snapchat",
-    url: "https://www.snapchat.com",
-    icon: FaSnapchat,
-    color: "text-yellow-400"
-  },
-  {
-    platform: "TikTok",
-    url: "https://www.tiktok.com",
-    icon: FaTiktok,
-    color: "text-black"
-  },
-  {
-    platform: "Reddit",
-    url: "https://www.reddit.com",
-    icon: FaReddit,
-    color: "text-orange-500"
+    platform: "Telegram",
+    url: "https://www.telegram.com",
+    icon: FaTelegram,
+    color: "text-[#3390ec]"
   }
 ];
 

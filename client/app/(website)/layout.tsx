@@ -9,39 +9,39 @@ async function sharedMetaData(params) {
     title: {
       default:
         settings?.title ||
-        "Türkiye'nin Kaza Haberleri - Anlık ve Doğru Bilgiler",
-      template: "%s | Kaza Haberleri ve Gelişmeler"
+        "Türkiye'nin Güncel Trafik Kazası Haberleri | Hızlı ve Doğru Bilgilendirme",
+      template:
+        "%s | muhidinde meydana gelen güncel trafik kazalarını bu kategoride bulabilirsiniz. Kazaların detayları, görüntüleri ve gelişmeleri anbean paylaşılmaktadır."
     },
     description:
       settings?.description ||
-      "Türkiye genelinde yaşanan trafik kazaları, iş kazaları ve diğer kaza haberlerini anlık olarak takip edin. En doğru bilgiler burada.",
+      "Türkiye'deki trafik kazalarına dair en güncel ve doğru haberler. İl bazında trafik kazaları, analizler ve önemli duyurular için hemen ziyaret edin.",
     keywords: [
-      "kaza haberleri",
-      "trafik kazası",
-      "Türkiye kazaları",
-      "güncel kaza haberleri",
-      "son dakika kaza haberleri",
-      "iş kazası",
-      "trafik güvenliği",
-      "otobüs kazası",
-      "motosiklet kazası",
-      "hava yolu kazaları",
-      "deniz kazaları"
+      "trafik kazası haberleri",
+      "Türkiye trafik kazaları",
+      "güncel trafik kazası haberleri",
+      " il il trafik kazası haberleri",
+      "son dakika trafik kazası",
+      "yol durumu ve kazalar",
+      "trafik kazası analizi",
+      "Türkiye kaza istatistikleri",
+      "kazaya dair bilgilendirme",
+      "araç kazası haberleri"
     ],
-    authors: [
-      {
-        name: "Kaza Haber Ekibi",
-        url: settings?.authorUrl || "https://trafikkazasi.net"
-      }
-    ],
+    // authors: [
+    //   {
+    //     name: "Kaza Haber Ekibi",
+    //     url: settings?.authorUrl || "https://trafikkazasi.net"
+    //   }
+    // ],
     canonical: settings?.url || "https://trafikkazasi.net",
     openGraph: {
       title:
         settings?.title ||
-        "Türkiye'nin Kaza Haberleri - Son Dakika ve Güncel Gelişmeler",
+        "Türkiye'nin Güncel Trafik Kazası Haberleri | Hızlı ve Doğru Bilgilendirme",
       description:
         settings?.description ||
-        "Trafik, iş ve diğer kazalara dair tüm gelişmeleri Türkiye'nin en hızlı haber kaynağından öğrenin.",
+        "Türkiye'deki trafik kazalarına dair en güncel ve doğru haberler. İl bazında trafik kazaları, analizler ve önemli duyurular için hemen ziyaret edin.",
       url: settings?.url || "https://trafikkazasi.net",
       type: "website",
       siteName: "Kaza Haber",
@@ -60,10 +60,10 @@ async function sharedMetaData(params) {
     twitter: {
       title:
         settings?.title ||
-        "Türkiye'nin Kaza Haber Sitesi - Son Dakika Gelişmeleri",
+        "Türkiye'nin Güncel Trafik Kazası Haberleri | Hızlı ve Doğru Bilgilendirme",
       description:
         settings?.description ||
-        "Anlık kaza haberleri ve gelişmeler için Türkiye'nin en güvenilir kaynağını ziyaret edin.",
+        "Türkiye'deki trafik kazalarına dair en güncel ve doğru haberler. İl bazında trafik kazaları, analizler ve önemli duyurular için hemen ziyaret edin.",
       card: "summary_large_image",
       images: [
         urlForImage(settings?.openGraphImage)?.src ||
@@ -87,7 +87,6 @@ export default async function Layout({ children, params }) {
     <>
       <Navbar />
       <div>{children}</div>
-
       <Footer {...settings} />
     </>
   );

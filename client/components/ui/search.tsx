@@ -23,10 +23,10 @@ export default function SearchInput({
   // };
 
   return (
-    <div className="relative mx-auto flex min-h-[44px] w-full items-center gap-5 rounded-[24px]  bg-white px-6 shadow dark:bg-gray-900 dark:bg-opacity-60">
-      {/* <button onClick={handleMicrophoneClick}>
-        <FaMicrophone className="text-gray-600" />
-      </button> */}
+    <div className="relative mx-auto flex min-h-full w-full items-center gap-2 rounded-full  bg-gray-100 px-6  dark:bg-gray-900 dark:bg-opacity-60">
+      <button>
+        <FaSearch className="text-gray-600" />
+      </button>
       <input
         type="text" // Sesli yazıyı veya manuel girilen metni kullanıyoruz
         onChange={e => {
@@ -35,11 +35,11 @@ export default function SearchInput({
         placeholder={placeholder}
         name="q"
         id="q"
-        className="w-full rounded-md  bg-transparent px-3 py-2  outline-none"
+        className="w-full  rounded-full bg-transparent py-2  outline-none"
       />
-      <button>
-        <FaSearch className="text-gray-600" />
-      </button>
+      {/* <button onClick={handleMicrophoneClick}>
+        <FaMicrophone className="text-gray-600" />
+      </button> */}
     </div>
   );
 }

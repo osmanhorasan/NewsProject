@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.page-item::marker {
+  color: white;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+}

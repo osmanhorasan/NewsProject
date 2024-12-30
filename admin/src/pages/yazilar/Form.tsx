@@ -1,6 +1,6 @@
 import * as Yup from "yup";
 import CommonForm, { FieldConfig } from "../../components/CommonForm";
-import { getData } from "./components/_request";
+import { createData, getData, updateData } from "./components/_request";
 import { getData as getDataSehirler } from "../sehirler/components/_request";
 import { getData as getDataIlceler } from "../ilceler/components/_request";
 import { Form } from "react-bootstrap";
@@ -11,6 +11,10 @@ import type { SelectProps } from "antd";
 import { useEffect, useState } from "react";
 import ISehirler from "../../types/locations/sehirler.interface";
 import IIlceler from "../../types/locations/ilceler.interface";
+import IYazilar from "../../types/post/yazilar.interface";
+import { uploadFiles } from "../services/uploadFiles.service";
+import moment from "moment";
+import { getTextFromHtml } from "../../utils/converHTMLToText";
 
 const options: SelectProps["options"] = [];
 
@@ -40,7 +44,7 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
   const handleIlceler = async (ilce_sehirkey: number) => {
     const response = await getDataIlceler({
       page: 1,
-      size: 81,
+      size: 1000,
       filters: filterString({
         ilce_sehirkey: ilce_sehirkey,
       }),
@@ -50,12 +54,14 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
   };
 
   useEffect(() => {
-    handleSehirler;
+    handleSehirler(); // Şehirleri ilk başta alıyoruz
   }, []);
 
   useEffect(() => {
-    selectedSehirKey && handleIlceler;
-  }, [selectedSehirKey]);
+    if (selectedSehirKey) {
+      handleIlceler(selectedSehirKey); // Seçilen şehir key'i ile ilçeleri alıyoruz
+    }
+  }, [selectedSehirKey]); // selectedSehirKey değiştiğinde çalışacak
 
   const fields: FieldConfig[] = [
     {
@@ -83,13 +89,6 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
       label: "Başlık",
       type: "text",
       placeholder: "başlık",
-      validation: Yup.string().required("Bu alan zorunludur"),
-    },
-    {
-      name: "ozet",
-      label: "Kısa içerik",
-      type: "text",
-      placeholder: "içerik özeti",
       validation: Yup.string().required("Bu alan zorunludur"),
     },
     {
@@ -141,28 +140,25 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
       label: "Haber Etiketleri",
       type: "custom",
       placeholder: "Öne çıkar",
-      validation: Yup.boolean(),
+      validation: Yup.array().required("Bu alan zorunludur"),
       customRender(formikProps) {
-        // Eğer 'etiketler' değeri yoksa, varsayılan olarak 0 değeri kullanılsın
-        formikProps.values.etiketler === ""
-          ? formikProps.setFieldValue("etiketler", 0)
-          : formikProps.values.etiketler;
-        console.log(formikProps.values.etiketler);
+        // Formik formunu render et
         return (
           <Select
             mode="tags"
             style={{ width: "100%" }}
             placeholder="Haber Etiketleri"
+            value={formikProps.values.etiketler || []} // Seçili değerleri burada gösteriyoruz
             onChange={(value) => {
-              formikProps.setFieldValue("etiketler", value);
+              formikProps.setFieldValue("etiketler", value); // Değeri güncelle
             }}
-            options={options}
+            options={options} // Options değerini burada belirliyoruz
           />
         );
       },
     },
     {
-      name: "video_url",
+      name: "videourl",
       label: "Video URL",
       type: "text",
       placeholder: "video url",
@@ -170,22 +166,55 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
     },
     {
       name: "sehir_key", // Benzersiz 'name' değeri
-      label: "Sehir",
+      label: "Şehir",
       type: "custom",
-      placeholder: "Sehir",
-      validation: Yup.boolean(),
+      placeholder: "Şehir",
+      validation: Yup.number().required("Bu alan zorunludur"),
       customRender(formikProps) {
         return (
           <Select
+            defaultValue={
+              (formikProps.values.sehir_key &&
+                sehirler &&
+                sehirler[0].sehir_key) ||
+              formikProps.values.sehir_key
+            }
             style={{ width: "100%" }}
             onChange={(value) => {
-              formikProps.setFieldValue("sehir_key", value);
-              setSelectedSehirKey(parseInt(value));
+              formikProps.setFieldValue("sehir_key", value); // Formik alanını güncelle
+              setSelectedSehirKey(value); // Seçilen şehir key'i dışarıya da iletilebilir
             }}
             options={
-              sehirler?.map((sehir) => {
-                return { value: sehir.sehir_key, label: sehir.sehir_title };
-              }) || []
+              sehirler?.map((sehir) => ({
+                value: sehir.sehir_key, // Seçeneklerin değerleri
+                label: sehir.sehir_title, // Seçeneklerin etiketleri
+              })) || [] // Eğer sehirler verisi yoksa boş bir array döndür
+            }
+          />
+        );
+      },
+    },
+
+    {
+      name: "ilce_key", // Benzersiz 'name' değeri
+      label: "İlçe",
+      type: "custom",
+      placeholder: "İlçe",
+      validation: Yup.number().optional(),
+      customRender(formikProps) {
+        return (
+          <Select
+            defaultValue={ilceler && ilceler[0].ilce_key}
+            value={formikProps.values.ilce_key || undefined}
+            style={{ width: "100%" }}
+            onChange={(value) => {
+              formikProps.setFieldValue("ilce_key", value);
+            }}
+            options={
+              ilceler?.map((ilce) => ({
+                value: ilce.ilce_key,
+                label: ilce.ilce_title,
+              })) || []
             } // Eğer sehirler verisi yoksa boş bir array kullan
           />
         );
@@ -212,7 +241,67 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
   };
 
   const submitData = async (id: number | null, values: any) => {
-    // Backend işlemleri burada yapılabilir
+    console.log("values", values);
+
+    // Create a new FormData object to handle file uploads
+    const formDataFiles = new FormData();
+    // Add each file from the 'ana_dosya' field to the new FormData object
+    const files = values.ana_dosya;
+    formDataFiles.append("files", files[0]);
+
+    try {
+      const image = await uploadFiles(formDataFiles);
+      console.log("Uploaded Image Response:", image);
+
+      const path = `${
+        sehirler?.find((s) => s.sehir_key == values.sehir_key)?.sehir_slug
+      }/${
+        ilceler &&
+        ilceler?.find((i) => i.ilce_key == values.ilce_key)?.ilce_slug
+      }`;
+
+      if (image.length) {
+        const postData: IYazilar = {
+          ana_dosya: JSON.stringify(image), // Dosyaları JSON formatında gönderiyoruz
+          icerik: values.icerik.toString(),
+          baslik: values.baslik.toString(),
+          slug: "0", // Slug düzgün bir şekilde işlenmiş mi?
+          ozet: getTextFromHtml(values.icerik)
+            .split(" ")
+            .slice(0, 40)
+            .join(" "),
+          yazar_id: 1, // Yazar id sabit olarak 1
+          published: moment().utc().format("YYYY-MM-DDTHH:mm:ss.SSS[Z]"), // ISO formatta tarih gönderiyoruz
+          onecikar: values.onecikar, // Eğer tarih varsa, `onecikar` 1 olur
+          path: path, // Konumları JSON formatında gönderiyoruz
+          etiketler: JSON.stringify(values.etiketler), // Etiketler sabit, JSON formatında gönderiliyor
+          kategori:
+            values.videourl && values.videourl.toString().length > 0 ? 1 : 0, // Video URL'sine bağlı kategori ayarı
+          videourl: values.videourl.toString() || "0", // Eğer video yoksa "0" gönderiliyor
+          ulke_id: 223,
+          sehir_key: values.sehir_key || 0,
+          ilce_key: values.ilceler || 0,
+          mahalle_key: 0,
+          sokak_cadde_id: 0,
+        };
+
+        console.log("Final Post Data:", postData);
+
+        try {
+          const response = await (id
+            ? updateData(Number(id), postData)
+            : createData(postData));
+          if (!response) {
+            throw new Error("Veri gönderilirken bir hata oluştu");
+          }
+        } catch (error) {
+          console.error("submitData error:", error);
+          throw error;
+        }
+      }
+    } catch (err) {
+      console.error("Upload failed:");
+    }
   };
 
   return (
@@ -222,9 +311,9 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
         fetchData={type === "edit" ? fetchData : undefined}
         submitData={submitData}
         formTitle={`${
-          type === "edit" ? "Sanatçı Bilgisi Güncelle" : "Yeni Sanatçı Oluştur"
+          type === "edit" ? "Yazı Bilgisi Güncelle" : "Yeni Yazı Oluştur"
         }`}
-        navigateTo="/kullanici"
+        navigateTo="/yazilar"
       />
     </>
   );

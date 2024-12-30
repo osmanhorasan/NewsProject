@@ -9,7 +9,7 @@ const YazilarRoutes: React.FC = () => {
       {/* Yazı listesi */}
       <Route index element={<YazilarList />} />
       {/* Yazı düzenleme */}
-      <Route path="edit" element={<YazilarForm type="edit" />} />
+      <Route path="edit/:id" element={<YazilarForm type="edit" />} />
 
       {/* Yeni yazı oluşturma */}
       <Route path="create" element={<YazilarForm type="create" />} />

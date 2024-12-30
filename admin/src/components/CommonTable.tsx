@@ -1,13 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { FC, ReactNode, useCallback, useEffect, useState } from "react";
-import { Button, Dropdown, DropdownButton, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import { debounce } from "lodash";
 import Swal from "sweetalert2";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { FaAngleDown, FaAngleUp, FaEdit, FaEye, FaTrash } from "react-icons/fa";
 import TableExportComponent, { TableColumn } from "./TableExportComponent";
 import { Loading } from "./Loading";
 import PaginationCommon from "./PaginationCommon";
 import { PaginationType } from "../types/globals";
+import { Button } from "antd";
 
 export interface GlobalTableProps<T> {
   className: string;
@@ -22,7 +23,9 @@ export interface GlobalTableProps<T> {
   onAddNavigate?: () => void;
   onShowNavigate?: (id: number) => void;
   exportLabel?: string;
-  filterCustomRender?: (onSearchParams: (params: URLSearchParams) => void) => string | ReactNode;
+  filterCustomRender?: (
+    onSearchParams: (params: URLSearchParams) => void
+  ) => string | ReactNode;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -48,6 +51,7 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
   const [searchValue, setSearchValue] = useState("");
 
   const handleSort = (column: string) => {
+    console.log(column, "/", orderBy);
     if (orderBy === column) {
       setOrderType(orderType === "asc" ? "desc" : "asc");
     } else {
@@ -93,8 +97,10 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
 
   const debouncedSearch = useCallback(
     debounce((search) => {
+      console.log("search", search);
       const params = new URLSearchParams(searchParams);
       params.set("search", search || "");
+      console.log(params.get("search"));
       setSearchParams(params);
     }, 500),
     [searchParams]
@@ -143,10 +149,14 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
             tableColumns={columns || []}
           />
           <div className="d-flex justify-content-center align-items-center flex-column flex-md-row gap-md-2">
-            <Button variant="outline-secondary" onClick={clearFilters}>
+            <Button variant="filled" color="danger" onClick={clearFilters}>
               Filtreleri Temizle
             </Button>
-            {onAddNavigate && <Button onClick={onAddNavigate}>{"Ekle"}</Button>}
+            {onAddNavigate && (
+              <Button variant="filled" color="primary" onClick={onAddNavigate}>
+                {"Ekle"}
+              </Button>
+            )}
           </div>
         </div>
         <div className="py-3 py-5 w-100 tw-flex tw-justify-between gap-5">
@@ -160,7 +170,7 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
           <div className="tw-flex tw-items-center gap-3">
             {filterCustomRender && filterCustomRender(setSearchParams)}
             {onDeleteAll && (
-              <Button variant="danger" onClick={onDeleteAll}>
+              <Button variant="solid" color="danger" onClick={onDeleteAll}>
                 Tümünü Sil
               </Button>
             )}
@@ -196,7 +206,7 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
                 data.map((item) => (
                   <tr key={item.id}>
                     {columns.map((column) => (
-                      <td key={column.key.toString()} className="ps-4">
+                      <td key={column.key.toString()} className="ps-4 ">
                         {
                           <p className="tw-line-clamp-1">
                             {column.customRender
@@ -206,8 +216,35 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
                         }
                       </td>
                     ))}
-                    <td className="text-center ps-4">
-                      <DropdownButton
+                    <td className="text-center ps-4 tw-flex tw-items-center gap-1 tw-justify-center px-2">
+                      {onEditNavigate && (
+                        <Button
+                          variant="filled"
+                          color="primary"
+                          onClick={() => onEditNavigate(item.id)}
+                        >
+                          <FaEdit />
+                        </Button>
+                      )}
+                      {onShowNavigate && (
+                        <Button
+                          variant="filled"
+                          color="default"
+                          onClick={() => onShowNavigate(item.id)}
+                        >
+                          <FaEye />
+                        </Button>
+                      )}
+                      {onDelete && (
+                        <Button
+                          variant="filled"
+                          color="danger"
+                          onClick={() => handleDelete(item.id)}
+                        >
+                          <FaTrash />
+                        </Button>
+                      )}
+                      {/* <DropdownButton
                         id="dropdown-basic-button"
                         title="İşlemler"
                       >
@@ -233,7 +270,7 @@ const GlobalTable: FC<GlobalTableProps<any>> = ({
                             Sil
                           </Dropdown.Item>
                         )}
-                      </DropdownButton>
+                      </DropdownButton> */}
                     </td>
                   </tr>
                 ))}

@@ -44,10 +44,10 @@ const Navbar = (props: NavbarProps) => {
   const mobilemenu: MenuItem[] = leftmenu;
 
   return (
-    <Container className="flex w-full flex-col gap-10">
+    <div className="sticky top-0 z-50 flex w-full flex-col gap-10 border-b border-gray-100 bg-white !pb-0 pl-2 dark:border-gray-800 dark:bg-black">
       <nav>
         <Disclosure>
-          {({ open }) => (
+          {({ open, close }) => (
             <>
               <div className="flex flex-wrap justify-between">
                 <div className="hidden w-full flex-col items-center justify-end md:order-2  md:flex md:w-auto md:flex-1 md:flex-row">
@@ -72,12 +72,13 @@ const Navbar = (props: NavbarProps) => {
                     </Fragment>
                   ))}
                 </div>
-                <div className="flex w-full items-center justify-between md:order-1 md:w-auto">
+                <div className="flex w-full items-center justify-between gap-5 px-2 py-2 md:order-1 md:w-auto">
                   <Link href="/" className="w-28  md:block">
                     <span className="block text-center font-bold uppercase dark:text-white">
                       Haberler
                     </span>
                   </Link>
+                  <Sidebar />
                   <Disclosure.Button
                     aria-label="Toggle Menu"
                     className="ml-auto rounded-md px-2 py-1 text-gray-500 focus:text-blue-500 focus:outline-none dark:text-gray-300 md:hidden ">
@@ -85,14 +86,13 @@ const Navbar = (props: NavbarProps) => {
                       className="h-6 w-6 fill-current"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24">
-                      {open && (
+                      {open ? (
                         <path
                           fillRule="evenodd"
                           clipRule="evenodd"
-                          d="M18.278 16.864a1 1 0 0 1-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 0 1-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 0 1 1.414-1.414l4.829 4.828 4.828-4.828a1 1 0 1 1 1.414 1.414l-4.828 4.829 4.828 4.828z"
+                          d="M6 18L18 6M6 6l12 12"
                         />
-                      )}
-                      {!open && (
+                      ) : (
                         <path
                           fillRule="evenodd"
                           d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"
@@ -101,38 +101,54 @@ const Navbar = (props: NavbarProps) => {
                     </svg>
                   </Disclosure.Button>
                 </div>
-                <Disclosure.Panel>
-                  <div className="order-2  flex w-full flex-col items-center justify-start md:hidden">
-                    {mobilemenu.map((item, index) => (
-                      <Fragment key={`${item.label}${index}`}>
-                        {item.children && item.children.length > 0 ? (
-                          <DropdownMenu
-                            menu={item}
-                            key={`${item.label}${index}`}
-                            items={item.children}
-                            mobile={true}
-                          />
-                        ) : (
-                          <Link
-                            href={item.href}
-                            key={`${item.label}${index}`}
-                            className="w-full px-5 py-2 text-sm font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
-                            target={item.external ? "_blank" : ""}
-                            rel={item.external ? "noopener" : ""}>
-                            {item.label}
-                          </Link>
-                        )}
-                      </Fragment>
-                    ))}
-                  </div>
-                </Disclosure.Panel>
               </div>
-              <Sidebar />
+
+              <Disclosure.Panel className="fixed inset-0 z-40 overflow-y-auto bg-white dark:bg-gray-700">
+                {/* Kapatma butonu */}
+                <button
+                  onClick={() => close()}
+                  className="absolute right-5 top-5 p-2 text-gray-600 hover:text-blue-500 dark:text-gray-300">
+                  <svg
+                    className="h-6 w-6"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+                <div className="mt-20 flex h-full  flex-col justify-start p-5">
+                  {mobilemenu.map((item, index) => (
+                    <Fragment key={`${item.label}${index}`}>
+                      {item.children && item.children.length > 0 ? (
+                        <DropdownMenu
+                          menu={item}
+                          key={`${item.label}${index}`}
+                          items={item.children}
+                          mobile={true}
+                        />
+                      ) : (
+                        <Link
+                          href={item.href}
+                          key={`${item.label}${index}`}
+                          className="w-full px-5 py-2 text-sm font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                          target={item.external ? "_blank" : ""}
+                          rel={item.external ? "noopener" : ""}>
+                          {item.label}
+                        </Link>
+                      )}
+                    </Fragment>
+                  ))}
+                </div>
+              </Disclosure.Panel>
             </>
           )}
         </Disclosure>
       </nav>
-    </Container>
+    </div>
   );
 };
 

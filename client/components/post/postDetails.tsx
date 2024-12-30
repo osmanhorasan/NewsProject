@@ -5,6 +5,7 @@ import IYazilar from "@/interfaces/post/yazilar.interface";
 import VideoPlayer from "@/components/ui/videoPlayer";
 import Container from "@/components/container";
 import { renderHtmlContentSSR } from "@/utils/htmlRenderer";
+import SocialMedia from "../ui/socialmedia";
 
 export const PostDetails = ({
   post,
@@ -24,14 +25,14 @@ export const PostDetails = ({
   const videoUrl = post.videourl || null;
 
   return (
-    <>
+    <div className="mx-auto max-w-screen-md p-3 md:p-0">
       <Container className="!pt-0">
         <div className="mx-auto">
           <div className="flex justify-center">
             {/* <LocationsLabel categories={post.categories} /> */}
           </div>
 
-          <h1 className="mb-3 mt-2 text-center text-3xl font-semibold tracking-tight  md:p-0 lg:text-4xl lg:leading-snug">
+          <h1 className="mb-3 mt-2 text-start text-3xl font-semibold tracking-tight  md:p-0 lg:text-4xl lg:leading-snug">
             {post?.baslik}
           </h1>
         </div>
@@ -54,25 +55,30 @@ export const PostDetails = ({
 
       <Container>
         <article className="mx-auto">
-          <div className="prose mx-auto my-3 px-5 dark:prose-invert prose-a:text-blue-600 md:px-0">
+          <div className="mx-auto ">
             {post?.icerik && renderHtmlContentSSR(post.icerik)}
           </div>
           {videoUrl && (
             <VideoPlayer
               videoUrl={videoUrl}
-              className="aspect-video h-full w-full"
+              className="my-10 aspect-video h-full w-full"
             />
           )}
-          <div className="mb-7 mt-7 flex justify-center">
+          {/* <div className="mb-7 mt-7 flex justify-center">
             <Link
               href={`/${post.path}`}
               className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500">
               ← Tüm Haberleri Gör
             </Link>
-          </div>
+          </div> */}
           {/* {post.author && <AuthorCard author={post.author} />} */}
         </article>
       </Container>
-    </>
+      <Container>
+        <article className="mx-auto ">
+          <SocialMedia />
+        </article>
+      </Container>
+    </div>
   );
 };

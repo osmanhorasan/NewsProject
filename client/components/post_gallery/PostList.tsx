@@ -6,6 +6,7 @@ import { PhotoIcon } from "@heroicons/react/24/outline";
 import IYazilar from "@/interfaces/post/yazilar.interface";
 import { tr } from "date-fns/locale";
 import { DateTime } from "../ui/time";
+import { CategoryLabel } from "../blog/category";
 
 const PostList = ({
   post,
@@ -30,8 +31,9 @@ const PostList = ({
   return (
     <div
       className={cx(
-        "group flex cursor-pointer flex-col space-y-3 px-3",
-        minimal && " grid gap-5 md:grid-cols-[2fr_1fr]"
+        "group flex cursor-pointer flex-col  space-y-3 px-3",
+        minimal &&
+          " grid  lg:grid-cols-[2fr_1fr] lg:gap-5 lg:space-y-0"
       )}>
       <div
         className={cx(
@@ -63,11 +65,17 @@ const PostList = ({
         </Link>
       </div>
 
-      <div className={cx("flex flex-col")}>
+      <div className={cx("flex flex-col justify-between")}>
         {/* <LocationsLabel locations={locations} nomargin={minimal} /> */}
+        <CategoryLabel
+          isKategori={!post.kategori}
+          location={post.path.split("/")[0]}
+        />
         <h2
           className={cx(
-            "mt-2  font-semibold leading-snug tracking-tight    dark:text-white",
+            "mt-2  font-semibold leading-snug tracking-tight",
+            minimal && "line-clamp-2 lg:line-clamp-3",
+            "dark:text-white",
             aspect === "landscape"
               ? "lg:text-3xl"
               : aspect === "custom"
@@ -83,7 +91,14 @@ const PostList = ({
 
         <div>
           {post.ozet && (
-            <p className="mt-2 line-clamp-3 text-base text-gray-500 dark:text-gray-400">
+            <p
+              className={cx(
+                "mt-2",
+                minimal
+                  ? "line-clamp-3 lg:line-clamp-none"
+                  : "line-clamp-3",
+                " text-base text-gray-500 dark:text-gray-400"
+              )}>
               <Link href={`/${post.path}/${post.slug}`}>
                 {post.ozet}
               </Link>

@@ -42,9 +42,12 @@ const YazilarTablo: FC<Props> = ({ className }) => {
     try {
       const response = await getData({
         page: parseInt(params.get("page") || "1"),
-        size: parseInt(params.get("size") || "25"),
+        size: parseInt(params.get("size") || "3"),
         total: 0,
         filters: {},
+        order_by: params.get("order_by") || "id",
+        order_type: params.get("order_type") || "desc",
+        search: params.get("search") || "",
       });
       return {
         data: response.items,
