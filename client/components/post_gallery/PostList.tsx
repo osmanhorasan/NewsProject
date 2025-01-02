@@ -68,8 +68,9 @@ const PostList = ({
       <div className={cx("flex flex-col justify-between")}>
         {/* <LocationsLabel locations={locations} nomargin={minimal} /> */}
         <CategoryLabel
+          count={1}
           isKategori={!post.kategori}
-          location={post.path.split("/")[0]}
+          locations={post.path.split("/")}
         />
         <h2
           className={cx(

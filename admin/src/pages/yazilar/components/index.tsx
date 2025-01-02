@@ -13,7 +13,15 @@ const YazilarTablo: FC<Props> = ({ className }) => {
   const tableColumns: TableColumn<IData>[] = [
     { key: "id", title: "ID" },
     { key: "baslik", title: "Başlık" },
-    { key: "ozet", title: "Özet" },
+    {
+      key: "ozet",
+      title: "Özet",
+      customRender: (value) => (
+        <span className="tw-max-w-80 tw-line-clamp-1 tw-text-ellipsis">
+          {value}
+        </span>
+      ),
+    },
     { key: "path", title: "Yol" },
     { key: "etiketler", title: "Etiketler" },
     {

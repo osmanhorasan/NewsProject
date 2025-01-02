@@ -4,8 +4,15 @@ import { notFound } from "next/navigation";
 import IYazilar from "@/interfaces/post/yazilar.interface";
 import VideoPlayer from "@/components/ui/videoPlayer";
 import Container from "@/components/container";
-import { renderHtmlContentSSR } from "@/utils/htmlRenderer";
+import {
+  processHtmlContent,
+  renderHtmlContentSSR
+} from "@/utils/htmlRenderer";
 import SocialMedia from "../ui/socialmedia";
+import { CategoryLabel } from "../blog/category";
+import { DateTime } from "../ui/time";
+import { parseISO } from "date-fns";
+import { tr } from "date-fns/locale";
 
 export const PostDetails = ({
   post,
@@ -26,15 +33,32 @@ export const PostDetails = ({
 
   return (
     <div className="mx-auto max-w-screen-md p-3 md:p-0">
+      <Container className="flex items-center gap-10">
+        <CategoryLabel
+          isKategori={false}
+          locations={post.path.split("/")}
+        />
+        <div className="text-xs text-gray-400 dark:text-gray-400">
+          {/* <PostListAuthor author={author} /> */}
+          <DateTime
+            className={""}
+            date={parseISO(post?.published ?? post.created_at)}
+            locale={tr}
+          />
+        </div>
+      </Container>
       <Container className="!pt-0">
         <div className="mx-auto">
           <div className="flex justify-center">
             {/* <LocationsLabel categories={post.categories} /> */}
           </div>
 
-          <h1 className="mb-3 mt-2 text-start text-3xl font-semibold tracking-tight  md:p-0 lg:text-4xl lg:leading-snug">
+          <h1 className="mb-3 mt-2 text-wrap break-words text-start text-3xl font-semibold tracking-tight  md:p-0 lg:text-4xl lg:leading-snug">
             {post?.baslik}
           </h1>
+          <div className="mx-auto text-wrap break-words">
+            {post?.ozet && renderHtmlContentSSR(post.ozet)}
+          </div>
         </div>
       </Container>
 
@@ -55,8 +79,8 @@ export const PostDetails = ({
 
       <Container>
         <article className="mx-auto">
-          <div className="mx-auto ">
-            {post?.icerik && renderHtmlContentSSR(post.icerik)}
+          <div className="mx-auto text-wrap break-words">
+            {post?.icerik && processHtmlContent(post.icerik)}
           </div>
           {videoUrl && (
             <VideoPlayer

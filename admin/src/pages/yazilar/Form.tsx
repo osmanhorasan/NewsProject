@@ -6,19 +6,22 @@ import { getData as getDataIlceler } from "../ilceler/components/_request";
 import { Form } from "react-bootstrap";
 import ReactQuill from "react-quill";
 import { filterString } from "../../utils/filterParse";
-import { Select } from "antd";
+import { Button, Select } from "antd";
 import type { SelectProps } from "antd";
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import ISehirler from "../../types/locations/sehirler.interface";
 import IIlceler from "../../types/locations/ilceler.interface";
 import IYazilar from "../../types/post/yazilar.interface";
-import { uploadFiles } from "../services/uploadFiles.service";
+import { deleteFiles, uploadFiles } from "../services/uploadFiles.service";
 import moment from "moment";
 import { getTextFromHtml } from "../../utils/converHTMLToText";
+import { FaTrash } from "react-icons/fa";
+import { useParams } from "react-router-dom";
 
 const options: SelectProps["options"] = [];
 
 const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
+  const { id } = useParams<{ id: string }>();
   const [sehirler, setSehirler] = useState<ISehirler[]>();
   const [ilceler, setIlceler] = useState<IIlceler[]>();
   const [selectedSehirKey, setSelectedSehirKey] = useState<number>();
@@ -71,19 +74,65 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
       placeholder: "Ana Resim",
       validation: Yup.mixed().required("Bu alan zorunludur"),
       customRender(formikProps) {
+        const anaDosya = formikProps.values.ana_dosya;
+        let parsedUrls = [];
+        try {
+          // Ensure there's a value before parsing
+          if (anaDosya && anaDosya.trim() !== "") {
+            parsedUrls = JSON.parse(anaDosya);
+          }
+        } catch (error) {
+          console.error("Error parsing ana_dosya:", error);
+        }
         return (
-          <input
-            type="file"
-            className="form-control form-control-lg form-control-solid mb-3 mb-lg-0"
-            placeholder="Ana Resim"
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              formikProps.setFieldValue("ana_dosya", e.target.files)
-            }
-            accept=".jpg, .jpeg, .png, .webp"
-          />
+          <div className="tw-flex tw-flex-col tw-gap-2">
+            {parsedUrls.length ? (
+              <div className="tw-relative tw-w-fit">
+                <Button
+                  color="danger"
+                  variant="link"
+                  ghost
+                  className="tw-absolute -tw-right-3 -tw-top-3 peer tw-aspect-square tw-w-auto tw-h-auto tw-bg-white tw-p-1.5 tw-rounded-full"
+                  onClick={async () => {
+                    const res = await deleteFiles(parsedUrls);
+                    if (res.isOk) {
+                      const updateRes = await updateData(parseInt(id || "0"), {
+                        ...formikProps.values,
+                        ana_dosya: "[]",
+                      });
+                      if (updateRes.isOk) window.location.reload();
+                    }
+                  }}
+                >
+                  <FaTrash />
+                </Button>
+                <img
+                  src={`http://localhost:5001/api/upload/${parsedUrls}`}
+                  alt="Ana Resim"
+                  style={{ width: "100px", height: "100px", cursor: "pointer" }}
+                  className="tw-border-4 peer-hover:tw-opacity-85"
+                />
+              </div>
+            ) : (
+              <input
+                type="file"
+                name="ana_dosya"
+                className="form-control"
+                id="ana_dosya"
+                onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                  const file = event.target.files?.[0]; // Dosya varsa al, yoksa undefined
+                  if (file) {
+                    formikProps.setFieldValue("ana_dosya", file); // Dosyayı formik'e set et
+                  }
+                  console.log("formikProps", formikProps.values);
+                }}
+              />
+            )}
+          </div>
         );
       },
     },
+
     {
       name: "baslik",
       label: "Başlık",
@@ -104,9 +153,13 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
             onChange={(value: string) =>
               formikProps.setFieldValue("icerik", value)
             }
-            className="mb-10"
+            className="mb-10 tw-w-auto "
             placeholder="İçerik yazınız."
-            style={{ minHeight: "200px", height: "300px" }}
+            style={{
+              minHeight: "200px",
+              height: "300px",
+              overflowWrap: "unset",
+            }}
           />
         );
       },
@@ -242,66 +295,39 @@ const YazilarForm = ({ type }: { type: "edit" | "create" }) => {
 
   const submitData = async (id: number | null, values: any) => {
     console.log("values", values);
-
-    // Create a new FormData object to handle file uploads
     const formDataFiles = new FormData();
-    // Add each file from the 'ana_dosya' field to the new FormData object
     const files = values.ana_dosya;
-    formDataFiles.append("files", files[0]);
+    formDataFiles.append("files", files);
+    const image = await uploadFiles(formDataFiles);
 
-    try {
-      const image = await uploadFiles(formDataFiles);
-      console.log("Uploaded Image Response:", image);
+    const path = `${
+      sehirler?.find((s) => s.sehir_key == values.sehir_key)?.sehir_slug
+    }/${
+      ilceler && ilceler?.find((i) => i.ilce_key == values.ilce_key)?.ilce_slug
+    }`;
 
-      const path = `${
-        sehirler?.find((s) => s.sehir_key == values.sehir_key)?.sehir_slug
-      }/${
-        ilceler &&
-        ilceler?.find((i) => i.ilce_key == values.ilce_key)?.ilce_slug
-      }`;
+    const postData: IYazilar = {
+      ana_dosya: JSON.stringify(image), // Dosyaları JSON formatında gönderiyoruz
+      icerik: values.icerik.toString(),
+      baslik: values.baslik.toString(),
+      slug: "0", // Slug düzgün bir şekilde işlenmiş mi?
+      ozet: getTextFromHtml(values.icerik).split(" ").slice(0, 40).join(" "),
+      yazar_id: 1, // Yazar id sabit olarak 1
+      published: moment().utc().format("YYYY-MM-DDTHH:mm:ss.SSS[Z]"), // ISO formatta tarih gönderiyoruz
+      onecikar: values.onecikar, // Eğer tarih varsa, `onecikar` 1 olur
+      path: path, // Konumları JSON formatında gönderiyoruz
+      etiketler: JSON.stringify(values.etiketler), // Etiketler sabit, JSON formatında gönderiliyor
+      kategori:
+        values.videourl && values.videourl.toString().length > 0 ? 1 : 0, // Video URL'sine bağlı kategori ayarı
+      videourl: values.videourl.toString() || "0", // Eğer video yoksa "0" gönderiliyor
+      ulke_id: 223,
+      sehir_key: values.sehir_key || 0,
+      ilce_key: values.ilceler || 0,
+      mahalle_key: 0,
+      sokak_cadde_id: 0,
+    };
 
-      if (image.length) {
-        const postData: IYazilar = {
-          ana_dosya: JSON.stringify(image), // Dosyaları JSON formatında gönderiyoruz
-          icerik: values.icerik.toString(),
-          baslik: values.baslik.toString(),
-          slug: "0", // Slug düzgün bir şekilde işlenmiş mi?
-          ozet: getTextFromHtml(values.icerik)
-            .split(" ")
-            .slice(0, 40)
-            .join(" "),
-          yazar_id: 1, // Yazar id sabit olarak 1
-          published: moment().utc().format("YYYY-MM-DDTHH:mm:ss.SSS[Z]"), // ISO formatta tarih gönderiyoruz
-          onecikar: values.onecikar, // Eğer tarih varsa, `onecikar` 1 olur
-          path: path, // Konumları JSON formatında gönderiyoruz
-          etiketler: JSON.stringify(values.etiketler), // Etiketler sabit, JSON formatında gönderiliyor
-          kategori:
-            values.videourl && values.videourl.toString().length > 0 ? 1 : 0, // Video URL'sine bağlı kategori ayarı
-          videourl: values.videourl.toString() || "0", // Eğer video yoksa "0" gönderiliyor
-          ulke_id: 223,
-          sehir_key: values.sehir_key || 0,
-          ilce_key: values.ilceler || 0,
-          mahalle_key: 0,
-          sokak_cadde_id: 0,
-        };
-
-        console.log("Final Post Data:", postData);
-
-        try {
-          const response = await (id
-            ? updateData(Number(id), postData)
-            : createData(postData));
-          if (!response) {
-            throw new Error("Veri gönderilirken bir hata oluştu");
-          }
-        } catch (error) {
-          console.error("submitData error:", error);
-          throw error;
-        }
-      }
-    } catch (err) {
-      console.error("Upload failed:");
-    }
+    id ? updateData(Number(id), postData) : createData(postData);
   };
 
   return (

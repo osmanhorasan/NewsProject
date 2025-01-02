@@ -50,6 +50,7 @@ const CommonForm: FC<CommonFormProps> = ({
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const [loading, setLoading] = useState(false);
+  const [responseData, setResponseData] = useState();
 
   const initialValues = fields.reduce((acc, field) => {
     acc[field.name] = "";
@@ -68,6 +69,7 @@ const CommonForm: FC<CommonFormProps> = ({
       setLoading(true);
       fetchData(Number(id))
         .then((response) => {
+          setResponseData(response);
           if (Array.isArray(response)) {
             const responseObject = response.reduce((acc, item) => {
               if (item.name) {
@@ -140,12 +142,11 @@ const CommonForm: FC<CommonFormProps> = ({
                       {...formik.getFieldProps(field.name)}
                     />
                   )}
-                  {formik.touched[field.name] &&
-                    formik.errors[field.name] && (
-                      <div className="text-danger tw-py-3">
-                        {String(formik.errors[field.name])}
-                      </div>
-                    )}
+                  {formik.touched[field.name] && formik.errors[field.name] && (
+                    <div className="text-danger tw-py-3">
+                      {String(formik.errors[field.name])}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

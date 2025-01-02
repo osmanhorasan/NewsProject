@@ -35,7 +35,8 @@ export const generateMetadata = ({ params }) => {
         .join(" ");
 
   return {
-    title: `${sentence} ${isSlug ? "Kaza Haberi" : "Kaza Haberleri"}`
+    title: `${sentence}`
+    // ${isSlug ? "Kaza Haberi" : "Kaza Haberleri"}
   };
 };
 

@@ -11,7 +11,7 @@ async function sharedMetaData(params) {
         settings?.title ||
         "Türkiye'nin Güncel Trafik Kazası Haberleri | Hızlı ve Doğru Bilgilendirme",
       template:
-        "%s | muhidinde meydana gelen güncel trafik kazalarını bu kategoride bulabilirsiniz. Kazaların detayları, görüntüleri ve gelişmeleri anbean paylaşılmaktadır."
+        "%s muhidinde meydana gelen güncel trafik kazalarını bu kategoride bulabilirsiniz. Kazaların detayları, görüntüleri ve gelişmeleri anbean paylaşılmaktadır."
     },
     description:
       settings?.description ||
